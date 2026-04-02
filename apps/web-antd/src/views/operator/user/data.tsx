@@ -115,8 +115,7 @@ export const drawerSchema: FormSchemaGetter = () => [
     fieldName: 'email',
     defaultValue: undefined,
     label: '邮箱',
-    // TODO: 这里非必填未生效
-    rules: z.string().email('请输入正确的邮箱').optional(),
+    rules: z.string().email('请输入正确的邮箱').optional().or(z.literal('')),
   },
   {
     component: 'RadioGroup',

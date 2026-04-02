@@ -1,0 +1,165 @@
+import type { FormSchemaGetter } from '#/adapter/form';
+import type { VxeGridProps } from '#/adapter/vxe-table';
+
+import { DictEnum } from '@vben/constants';
+import { getPopupContainer } from '@vben/utils';
+
+import { z } from '#/adapter/form';
+import { getDictOptions } from '#/utils/dict';
+
+export const querySchema: FormSchemaGetter = () => [
+  {
+    component: 'Input',
+    fieldName: 'teacherName',
+    label: '教师账号',
+  },
+  {
+    component: 'Input',
+    fieldName: 'nickName',
+    label: '教师昵称',
+  },
+  {
+    component: 'Select',
+    componentProps: {
+      getPopupContainer,
+      options: getDictOptions(DictEnum.SYS_NORMAL_DISABLE),
+    },
+    fieldName: 'status',
+    label: '教师状态',
+  },
+  {
+    component: 'Select',
+    componentProps: {
+      getPopupContainer,
+      options: getDictOptions(DictEnum.SYS_NORMAL_DISABLE),
+    },
+    fieldName: 'status',
+    label: '学科',
+  },
+];
+
+export const columns: VxeGridProps['columns'] = [
+  { type: 'checkbox', width: 60 },
+  { title: '头像', field: 'avatar', slots: { default: 'avatar' } },
+  { title: '教师名称', field: 'teacherName' },
+  { title: '学科', field: 'teacherBalance' },
+  { title: '入驻时间', field: 'createTime' },
+  { title: '状态', field: 'status', slots: { default: 'status' } },
+  { title: 'AI评估状态', field: 'lastLoginTime' },
+
+  {
+    title: '操作',
+    field: 'action',
+    fixed: 'right',
+    width: 200,
+    slots: { default: 'action' },
+  },
+];
+
+export const drawerSchema: FormSchemaGetter = () => [
+  {
+    component: 'Input',
+    dependencies: {
+      show: () => false,
+      triggerFields: [''],
+    },
+    fieldName: 'teacherId',
+  },
+  {
+    component: 'Input',
+    fieldName: 'teacherName',
+    label: '教师账号',
+    rules: 'required',
+  },
+  {
+    component: 'InputPassword',
+    fieldName: 'password',
+    label: '教师密码',
+    rules: 'required',
+  },
+  {
+    component: 'Input',
+    fieldName: 'nickName',
+    label: '教师昵称',
+    rules: 'required',
+  },
+
+  {
+    component: 'Input',
+    fieldName: 'phone',
+    label: '手机号码',
+    defaultValue: undefined,
+    rules: z
+      .string()
+      .regex(/^1[3-9]\d{9}$/, '请输入正确的手机号码')
+      .optional(),
+  },
+  {
+    component: 'Input',
+    fieldName: 'email',
+    defaultValue: undefined,
+    label: '邮箱',
+    rules: z.string().email('请输入正确的邮箱').optional().or(z.literal('')),
+  },
+  {
+    component: 'RadioGroup',
+    componentProps: {
+      buttonStyle: 'solid',
+      options: getDictOptions(DictEnum.SYS_USER_SEX),
+      optionType: 'button',
+    },
+    defaultValue: '0',
+    fieldName: 'sex',
+    formItemClass: 'col-span-2 lg:col-span-1',
+    label: '性别',
+  },
+  {
+    component: 'RadioGroup',
+    componentProps: {
+      buttonStyle: 'solid',
+      options: getDictOptions(DictEnum.SYS_NORMAL_DISABLE),
+      optionType: 'button',
+    },
+    defaultValue: '0',
+    fieldName: 'status',
+    formItemClass: 'col-span-2 lg:col-span-1',
+    label: '状态',
+  },
+  {
+    component: 'Select',
+    componentProps: {
+      getPopupContainer,
+      mode: 'multiple',
+      optionFilterProp: 'label',
+      optionLabelProp: 'label',
+      placeholder: '请先选择部门',
+    },
+    fieldName: 'postIds',
+    help: '选择部门后, 将自动加载该部门下所有的岗位',
+    label: '岗位',
+  },
+  {
+    component: 'Input',
+    fieldName: 'roleGroupType',
+    help: '选择角色组将自动关联角色组下所有角色',
+    label: '知识库角色',
+    labelWidth: 100,
+  },
+  {
+    component: 'Select',
+    componentProps: {
+      getPopupContainer,
+      mode: 'multiple',
+      optionFilterProp: 'label',
+      optionLabelProp: 'label',
+    },
+    fieldName: 'roleIds',
+    label: '角色',
+  },
+  {
+    component: 'Textarea',
+    fieldName: 'remark',
+    formItemClass: 'items-baseline',
+    label: '备注',
+  },
+];
