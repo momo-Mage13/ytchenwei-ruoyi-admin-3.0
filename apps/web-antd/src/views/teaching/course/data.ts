@@ -1,10 +1,35 @@
 import type { VbenFormSchema } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 
+import { TeachingAPI } from '#/api/teaching';
+
 /**
  * 搜索表单配置
  */
-export function querySchema(): VbenFormSchema[] {
+export async function querySchema(): Promise<VbenFormSchema[]> {
+  // 获取分类列表
+  let categoryOptions: any[] = [];
+  try {
+    const categories = await TeachingAPI.getCategoryTree();
+    // 将树形结构转换为扁平化的选项列表
+    const flattenCategories = (cats: any[], parentId?: number): any[] => {
+      return cats.reduce((acc, cat) => {
+        const prefix = parentId ? '└─ ' : '';
+        acc.push({
+          label: prefix + cat.name,
+          value: cat.id,
+        });
+        if (cat.children && cat.children.length > 0) {
+          acc.push(...flattenCategories(cat.children, cat.id));
+        }
+        return acc;
+      }, []);
+    };
+    categoryOptions = flattenCategories(categories);
+  } catch (error) {
+    console.error('加载分类列表失败：', error);
+  }
+
   return [
     {
       fieldName: 'title',
@@ -22,6 +47,16 @@ export function querySchema(): VbenFormSchema[] {
       componentProps: {
         placeholder: '请输入教师姓名',
         allowClear: true,
+      },
+    },
+    {
+      fieldName: 'categoryId',
+      label: '课程分类',
+      component: 'Select',
+      componentProps: {
+        placeholder: '请选择分类',
+        allowClear: true,
+        options: categoryOptions,
       },
     },
     {

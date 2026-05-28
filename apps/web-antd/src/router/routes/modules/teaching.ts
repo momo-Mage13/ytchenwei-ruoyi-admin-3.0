@@ -11,21 +11,30 @@ const routes: RouteRecordRaw[] = [
     path: '/teaching',
     children: [
       {
-        name: 'TeachingAIAssistant',
-        path: '/teaching/ai-assistant',
-        component: () => import('#/views/teaching/ai-assistant/index.vue'),
-        meta: {
-          icon: 'lucide:bot',
-          title: 'AI 助教',
-        },
-      },
-      {
         name: 'TeachingCourse',
         path: '/teaching/course',
         component: () => import('#/views/teaching/course/index.vue'),
         meta: {
           icon: 'lucide:book-open',
           title: '课程管理',
+        },
+      },
+      {
+        name: 'TeachingStudent',
+        path: '/teaching/student',
+        component: () => import('#/views/teaching/student/index.vue'),
+        meta: {
+          icon: 'lucide:users',
+          title: '学生管理',
+        },
+      },
+      {
+        name: 'TeachingAIAssistant',
+        path: '/teaching/ai-assistant',
+        component: () => import('#/views/teaching/ai-assistant/index.vue'),
+        meta: {
+          icon: 'lucide:bot',
+          title: 'AI 助教',
         },
       },
       {

@@ -4,10 +4,12 @@ import type { VbenFormProps } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 import type { CourseForm } from '#/api/teaching';
 
+import { ref, onMounted } from 'vue';
+
 import { Page, useVbenModal } from '@vben/common-ui';
 import { getVxePopupContainer } from '@vben/utils';
 
-import { Modal, Popconfirm, Space } from 'ant-design-vue';
+import { message, Modal, Popconfirm, Space } from 'ant-design-vue';
 
 import { useVbenVxeGrid, vxeCheckboxChecked } from '#/adapter/vxe-table';
 import { TeachingAPI } from '#/api/teaching';
@@ -15,17 +17,24 @@ import { commonDownloadExcel } from '#/utils/file/download';
 
 import { columns, querySchema } from './data';
 import courseModal from './course-modal.vue';
+import CourseDetailDrawer from './detail-drawer.vue';
 
-const formOptions: VbenFormProps = {
+const formOptions = ref<VbenFormProps>({
   commonConfig: {
     labelWidth: 80,
     componentProps: {
       allowClear: true,
     },
   },
-  schema: querySchema(),
+  schema: [],
   wrapperClass: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4',
-};
+});
+
+// 初始化表单配置
+onMounted(async () => {
+  const schema = await querySchema();
+  formOptions.value.schema = schema;
+});
 
 const gridOptions: VxeGridProps = {
   checkboxConfig: {
@@ -62,6 +71,10 @@ const [CourseModal, modalApi] = useVbenModal({
   connectedComponent: courseModal,
 });
 
+const [CourseDetailModal, detailDrawerApi] = useVbenModal({
+  connectedComponent: CourseDetailDrawer,
+});
+
 function handleAdd() {
   modalApi.setData({});
   modalApi.open();
@@ -91,6 +104,64 @@ function handleMultiDelete() {
   });
 }
 
+// 批量发布
+async function handleBatchPublish() {
+  const rows = tableApi.grid.getCheckboxRecords();
+  if (rows.length === 0) {
+    message.warning('请先选择要发布的课程');
+    return;
+  }
+  
+  Modal.confirm({
+    title: '确认发布',
+    content: `确认发布选中的${rows.length}门课程吗？`,
+    onOk: async () => {
+      try {
+        const promises = rows.map((row: Required<CourseForm>) =>
+          TeachingAPI.saveCourse({ ...row, status: '1' })
+        );
+        await Promise.all(promises);
+        message.success('发布成功');
+        await tableApi.query();
+      } catch {
+        message.error('发布失败');
+      }
+    },
+  });
+}
+
+// 批量下架
+async function handleBatchUnpublish() {
+  const rows = tableApi.grid.getCheckboxRecords();
+  if (rows.length === 0) {
+    message.warning('请先选择要下架的课程');
+    return;
+  }
+  
+  Modal.confirm({
+    title: '确认下架',
+    content: `确认下架选中的${rows.length}门课程吗？`,
+    onOk: async () => {
+      try {
+        const promises = rows.map((row: Required<CourseForm>) =>
+          TeachingAPI.saveCourse({ ...row, status: '0' })
+        );
+        await Promise.all(promises);
+        message.success('下架成功');
+        await tableApi.query();
+      } catch {
+        message.error('下架失败');
+      }
+    },
+  });
+}
+
+// 查看详情
+function handleViewDetail(row: Required<CourseForm>) {
+  detailDrawerApi.setData({ id: row.id });
+  detailDrawerApi.open();
+}
+
 function handleExport() {
   commonDownloadExcel(
     TeachingAPI.courseExport,
@@ -116,6 +187,22 @@ function getStatusColor(status: string) {
     <BasicTable table-title="课程列表">
       <template #toolbar-tools>
         <Space>
+          <a-button
+            :disabled="!vxeCheckboxChecked(tableApi)"
+            type="primary"
+            v-access:code="['teaching:course:edit']"
+            @click="handleBatchPublish"
+          >
+            批量发布
+          </a-button>
+          <a-button
+            :disabled="!vxeCheckboxChecked(tableApi)"
+            type="default"
+            v-access:code="['teaching:course:edit']"
+            @click="handleBatchUnpublish"
+          >
+            批量下架
+          </a-button>
           <a-button
             v-access:code="['teaching:course:export']"
             @click="handleExport"
@@ -147,6 +234,9 @@ function getStatusColor(status: string) {
       </template>
       <template #action="{ row }">
         <Space>
+          <ghost-button @click.stop="handleViewDetail(row)">
+            详情
+          </ghost-button>
           <ghost-button @click.stop="handleEdit(row)">
             {{ $t('pages.common.edit') }}
           </ghost-button>
@@ -159,6 +249,7 @@ function getStatusColor(status: string) {
             <ghost-button
               danger
               @click.stop=""
+              v-access:code="['teaching:course:remove']"
             >
               {{ $t('pages.common.delete') }}
             </ghost-button>
@@ -167,5 +258,6 @@ function getStatusColor(status: string) {
       </template>
     </BasicTable>
     <CourseModal @reload="tableApi.query()" />
+    <CourseDetailModal />
   </Page>
 </template>

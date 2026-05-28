@@ -44,12 +44,12 @@ export const columns: VxeGridProps['columns'] = [
     field: 'userBalance',
     title: '科目',
   },
-  {
-    field: 'avatar',
-    title: '头像',
-    slots: { default: 'avatar' },
-    width: 80,
-  },
+  // {
+  //   field: 'avatar',
+  //   title: '头像',
+  //   slots: { default: 'avatar' },
+  //   width: 80,
+  // },
   {
     field: 'createTime',
     title: '更新时间',
@@ -58,6 +58,7 @@ export const columns: VxeGridProps['columns'] = [
     field: 'loginDate',
     title: '作业内容',
   },
+  { title: '作业批改', field: 'lastLoginTime' },
   {
     field: 'status',
     title: '批改状态',
