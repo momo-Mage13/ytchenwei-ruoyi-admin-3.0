@@ -7,11 +7,8 @@ import { preferences } from '@vben/preferences';
 import { initStores } from '@vben/stores';
 import '@vben/styles';
 import '@vben/styles/antd';
-<<<<<<< HEAD
 import Antd from 'ant-design-vue';
 import 'ant-design-vue/dist/reset.css';
-=======
->>>>>>> 46de14dd55c7c7e9e9a133e9e6ee19b6d8ac9ce7
 
 import { useTitle } from '@vueuse/core';
 
@@ -37,12 +34,9 @@ async function bootstrap(namespace: string) {
 
   const app = createApp(App);
 
-<<<<<<< HEAD
   // 注册 Ant Design Vue 全局组件
   app.use(Antd);
 
-=======
->>>>>>> 46de14dd55c7c7e9e9a133e9e6ee19b6d8ac9ce7
   // 全局组件
   setupGlobalComponent(app);
   // 注册v-loading指令

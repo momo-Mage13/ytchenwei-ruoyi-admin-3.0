@@ -9,15 +9,9 @@ export const overridesPreferences = defineOverridesPreferences({
   // overrides
   app: {
     /**
-<<<<<<< HEAD
-     * 前端路由模式（无后端时使用）
-     */
-    accessMode: 'frontend',
-=======
      * 不要动这里  后端路由模式
      */
     accessMode: 'backend',
->>>>>>> 46de14dd55c7c7e9e9a133e9e6ee19b6d8ac9ce7
     /**
      * 不需要refresh token 由后端处理
      */
