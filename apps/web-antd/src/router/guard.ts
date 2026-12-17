@@ -87,6 +87,11 @@ function setupAccessGuard(router: Router) {
 
     // 是否已经生成过动态路由
     if (accessStore.isAccessChecked) {
+      // 稳态访问根路径/模板默认首页时，回到当前角色着陆页
+      const home = userStore.userInfo?.homePath;
+      if (home && (to.path === DEFAULT_HOME_PATH || to.path === '/')) {
+        return { path: home, replace: true };
+      }
       return true;
     }
 

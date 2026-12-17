@@ -59,7 +59,7 @@ async function loadStudentDetail(id: string) {
       id: detail.id,
       studentNo: detail.studentNo,
       name: detail.name,
-      gender: detail.gender,
+      gender: detail.gender ?? '1',
       age: detail.age,
       phone: detail.phone || '',
       email: detail.email || '',

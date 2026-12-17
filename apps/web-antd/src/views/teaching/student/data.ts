@@ -1,6 +1,8 @@
 import type { VbenFormSchema } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 
+import { formatDateTime } from '../../edu/components/format';
+
 /**
  * 搜索表单配置
  */
@@ -103,6 +105,7 @@ export const columns: VxeGridProps['columns'] = [
     title: '创建时间',
     field: 'createTime',
     minWidth: 180,
+    formatter: ({ cellValue }) => formatDateTime(cellValue),
   },
   {
     title: '操作',

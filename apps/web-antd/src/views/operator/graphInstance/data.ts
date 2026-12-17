@@ -4,6 +4,8 @@ import type { VxeGridProps } from '#/adapter/vxe-table';
 import { h } from 'vue';
 import { Tag } from 'ant-design-vue';
 
+import { formatDateTime } from '../../edu/components/format';
+
 /**
  * 表格列配置
  */
@@ -47,6 +49,7 @@ export const columns: VxeGridProps['columns'] = [
     field: 'createTime',
     title: '创建时间',
     minWidth: 160,
+    formatter: ({ cellValue }) => formatDateTime(cellValue),
   },
   {
     field: 'action',

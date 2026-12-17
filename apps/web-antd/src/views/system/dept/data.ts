@@ -8,6 +8,8 @@ import { z } from '#/adapter/form';
 import { getDictOptions } from '#/utils/dict';
 import { renderDict } from '#/utils/render';
 
+import { formatDateTime } from '../../edu/components/format';
+
 export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Input',
@@ -54,6 +56,7 @@ export const columns: VxeGridProps['columns'] = [
   {
     field: 'createTime',
     title: '创建时间',
+    formatter: ({ cellValue }) => formatDateTime(cellValue),
   },
   {
     field: 'action',

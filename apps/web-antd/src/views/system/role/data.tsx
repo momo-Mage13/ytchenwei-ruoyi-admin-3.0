@@ -8,6 +8,8 @@ import { Tag } from 'ant-design-vue';
 
 import { getDictOptions } from '#/utils/dict';
 
+import { formatDateTime } from '../../edu/components/format';
+
 /**
  * authScopeOptions user也会用到
  */
@@ -88,6 +90,7 @@ export const columns: VxeGridProps['columns'] = [
   {
     title: '创建时间',
     field: 'createTime',
+    formatter: ({ cellValue }) => formatDateTime(cellValue),
   },
   {
     field: 'action',

@@ -2,13 +2,14 @@
 import { ref, computed } from 'vue';
 
 import { useVbenModal } from '@vben/common-ui';
-import { message, Form, FormItem, Input, Textarea, RadioGroup, Radio, Button } from 'ant-design-vue';
+import { message } from 'ant-design-vue';
 
 import { TeachingAPI } from '#/api/teaching';
 
 interface CourseFormData {
   id?: string;
   title: string;
+  courseCode: string;
   teacher: string;
   description: string;
   status: string;
@@ -18,6 +19,7 @@ const emit = defineEmits<{ reload: [] }>();
 
 const formData = ref<CourseFormData>({
   title: '',
+  courseCode: '',
   teacher: '',
   description: '',
   status: '1',
@@ -53,6 +55,7 @@ async function loadCourseDetail(id: string) {
     formData.value = {
       id: detail.id,
       title: detail.title,
+      courseCode: detail.courseCode || '',
       teacher: detail.teacher,
       description: detail.description || '',
       status: detail.status,
@@ -65,6 +68,7 @@ async function loadCourseDetail(id: string) {
 function resetForm() {
   formData.value = {
     title: '',
+    courseCode: '',
     teacher: '',
     description: '',
     status: '1',
@@ -78,6 +82,10 @@ async function handleSubmit() {
   
   if (!formData.value.title) {
     message.warning('请填写课程名称');
+    return;
+  }
+  if (!formData.value.courseCode?.trim()) {
+    message.warning('请填写课程编号');
     return;
   }
   if (!formData.value.teacher) {
@@ -104,13 +112,13 @@ async function handleAIGenerate() {
   }
 
   aiGenerating.value = true;
-  
+
   try {
-    const result = await TeachingAPI.generateCourseContent(formData.value.title);
-    formData.value.description = result.content;
-    message.success('AI 生成课程描述成功！');
-  } catch (error) {
-    message.error('AI 生成失败，请重试');
+    const outline = await TeachingAPI.generateOutline(formData.value.title, formData.value.description);
+    formData.value.description = outline || '';
+    message.success('AI 生成课程大纲成功！');
+  } catch (error: any) {
+    message.error(error?.message || 'AI 生成失败，请重试');
   } finally {
     aiGenerating.value = false;
   }
@@ -122,6 +130,12 @@ async function handleAIGenerate() {
     <a-form ref="formRef" :model="formData" layout="vertical">
       <a-form-item label="课程名称" required>
         <a-input v-model:value="formData.title" placeholder="请输入课程名称" />
+      </a-form-item>
+      <a-form-item label="课程编号" required>
+        <a-input
+          v-model:value="formData.courseCode"
+          placeholder="请输入课程编号，如 PRG101"
+        />
       </a-form-item>
       <a-form-item label="授课教师" required>
         <a-input v-model:value="formData.teacher" placeholder="请输入教师姓名" />

@@ -1,38 +1,15 @@
 import type { VbenFormSchema } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 
-import { TeachingAPI } from '#/api/teaching';
+import { formatDateTime } from '../../edu/components/format';
 
 /**
  * 搜索表单配置
  */
-export async function querySchema(): Promise<VbenFormSchema[]> {
-  // 获取分类列表
-  let categoryOptions: any[] = [];
-  try {
-    const categories = await TeachingAPI.getCategoryTree();
-    // 将树形结构转换为扁平化的选项列表
-    const flattenCategories = (cats: any[], parentId?: number): any[] => {
-      return cats.reduce((acc, cat) => {
-        const prefix = parentId ? '└─ ' : '';
-        acc.push({
-          label: prefix + cat.name,
-          value: cat.id,
-        });
-        if (cat.children && cat.children.length > 0) {
-          acc.push(...flattenCategories(cat.children, cat.id));
-        }
-        return acc;
-      }, []);
-    };
-    categoryOptions = flattenCategories(categories);
-  } catch (error) {
-    console.error('加载分类列表失败：', error);
-  }
-
+export function querySchema(): VbenFormSchema[] {
   return [
     {
-      fieldName: 'title',
+      fieldName: 'courseName',
       label: '课程名称',
       component: 'Input',
       componentProps: {
@@ -47,16 +24,6 @@ export async function querySchema(): Promise<VbenFormSchema[]> {
       componentProps: {
         placeholder: '请输入教师姓名',
         allowClear: true,
-      },
-    },
-    {
-      fieldName: 'categoryId',
-      label: '课程分类',
-      component: 'Select',
-      componentProps: {
-        placeholder: '请选择分类',
-        allowClear: true,
-        options: categoryOptions,
       },
     },
     {
@@ -91,9 +58,9 @@ export const columns: VxeGridProps['columns'] = [
     minWidth: 120,
   },
   {
-    title: '选课人数',
-    field: 'students',
-    minWidth: 100,
+    title: '课程类别',
+    field: 'courseCategory',
+    minWidth: 110,
     align: 'center',
   },
   {
@@ -107,6 +74,7 @@ export const columns: VxeGridProps['columns'] = [
     title: '创建时间',
     field: 'createTime',
     minWidth: 180,
+    formatter: ({ cellValue }) => formatDateTime(cellValue),
   },
   {
     title: '操作',

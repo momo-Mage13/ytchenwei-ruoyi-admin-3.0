@@ -4,6 +4,8 @@ import type { DictData } from '#/api/system/dict/dict-data-model';
 
 import { renderDictTag } from '#/utils/render';
 
+import { formatDateTime } from '../../../edu/components/format';
+
 export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Input',
@@ -39,6 +41,7 @@ export const columns: VxeGridProps['columns'] = [
   {
     title: '创建时间',
     field: 'createTime',
+    formatter: ({ cellValue }) => formatDateTime(cellValue),
   },
   {
     field: 'action',

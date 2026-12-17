@@ -6,6 +6,8 @@ import { message } from 'ant-design-vue';
 
 import { TeachingAPI } from '#/api/teaching';
 
+import { formatDateTime } from '../../edu/components/format';
+
 const studentDetail = ref<any>(null);
 const loading = ref(false);
 
@@ -59,7 +61,7 @@ function getStatusColor(status: string) {
 </script>
 
 <template>
-  <Modal :title="modalTitle" class="w-[700px]" :footer="null">
+  <Modal :title="modalTitle" class="w-[700px]" :footer="false">
     <a-spin :spinning="loading">
       <div v-if="studentDetail" class="space-y-6">
         <!-- 基本信息 -->
@@ -91,7 +93,7 @@ function getStatusColor(status: string) {
               </a-tag>
             </a-descriptions-item>
             <a-descriptions-item label="创建时间">
-              {{ studentDetail.createTime }}
+              {{ formatDateTime(studentDetail.createTime) }}
             </a-descriptions-item>
           </a-descriptions>
         </a-card>
@@ -126,7 +128,7 @@ function getStatusColor(status: string) {
               </template>
               <div>
                 <div class="font-medium">创建学生档案</div>
-                <div class="text-sm text-gray-500">{{ studentDetail.createTime }}</div>
+                <div class="text-sm text-gray-500">{{ formatDateTime(studentDetail.createTime) }}</div>
               </div>
             </a-timeline-item>
           </a-timeline>

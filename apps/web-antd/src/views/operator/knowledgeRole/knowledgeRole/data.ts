@@ -1,6 +1,8 @@
 import type { FormSchemaGetter } from '#/adapter/form';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 
+import { formatDateTime } from '../../../edu/components/format';
+
 export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Input',
@@ -22,6 +24,7 @@ export const columns: VxeGridProps['columns'] = [
   {
     title: '创建时间',
     field: 'createTime',
+    formatter: ({ cellValue }) => formatDateTime(cellValue),
   },
   {
     field: 'action',

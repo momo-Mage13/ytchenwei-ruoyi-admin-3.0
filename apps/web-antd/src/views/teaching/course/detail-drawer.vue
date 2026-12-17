@@ -6,6 +6,8 @@ import { message } from 'ant-design-vue';
 
 import { TeachingAPI } from '#/api/teaching';
 
+import { formatDateTime } from '../../edu/components/format';
+
 const courseDetail = ref<any>(null);
 const loading = ref(false);
 
@@ -45,7 +47,7 @@ function getStatusColor(status: string) {
 </script>
 
 <template>
-  <Modal :title="modalTitle" class="w-[700px]" :footer="null">
+  <Modal :title="modalTitle" class="w-[700px]" :footer="false">
     <a-spin :spinning="loading">
       <div v-if="courseDetail" class="space-y-6">
         <!-- 基本信息 -->
@@ -62,11 +64,11 @@ function getStatusColor(status: string) {
                 {{ getStatusText(courseDetail.status) }}
               </a-tag>
             </a-descriptions-item>
-            <a-descriptions-item label="学生人数">
-              {{ courseDetail.students || 0 }} 人
+            <a-descriptions-item label="课程类别">
+              {{ courseDetail.courseCategory || '-' }}
             </a-descriptions-item>
             <a-descriptions-item label="创建时间">
-              {{ courseDetail.createTime }}
+              {{ formatDateTime(courseDetail.createTime) }}
             </a-descriptions-item>
           </a-descriptions>
         </a-card>
@@ -87,7 +89,7 @@ function getStatusColor(status: string) {
               </template>
               <div>
                 <div class="font-medium">创建课程</div>
-                <div class="text-sm text-gray-500">{{ courseDetail.createTime }}</div>
+                <div class="text-sm text-gray-500">{{ formatDateTime(courseDetail.createTime) }}</div>
               </div>
             </a-timeline-item>
             <a-timeline-item v-if="courseDetail.status === '1'">
@@ -96,7 +98,7 @@ function getStatusColor(status: string) {
               </template>
               <div>
                 <div class="font-medium">发布课程</div>
-                <div class="text-sm text-gray-500">{{ courseDetail.createTime }}</div>
+                <div class="text-sm text-gray-500">{{ formatDateTime(courseDetail.createTime) }}</div>
               </div>
             </a-timeline-item>
           </a-timeline>

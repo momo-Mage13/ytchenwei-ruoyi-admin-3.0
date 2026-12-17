@@ -55,7 +55,9 @@ export const useAuthStore = defineStore('auth', () => {
       if (accessStore.loginExpired) {
         accessStore.setLoginExpired(false);
       } else {
-        onSuccess ? await onSuccess?.() : await router.push(DEFAULT_HOME_PATH);
+        onSuccess
+          ? await onSuccess?.()
+          : await router.push(userInfo?.homePath || DEFAULT_HOME_PATH);
       }
 
       if (userInfo?.realName) {
@@ -110,6 +112,8 @@ export const useAuthStore = defineStore('auth', () => {
      */
     const userInfo: UserInfo = {
       avatar: user.avatar ?? '',
+      // 登录后着陆页：backend模式下模板默认首页/analytics不存在，按角色定向
+      homePath: roles.includes('student') ? '/student/home' : '/edu/course',
       permissions,
       realName: user.nickName,
       roles,

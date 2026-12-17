@@ -9,6 +9,8 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 
 import { renderDict } from '#/utils/render';
 
+import { formatDateTime } from '../../edu/components/format';
+
 dayjs.extend(duration);
 dayjs.extend(relativeTime);
 
@@ -84,6 +86,9 @@ export const descSchema: DescItem[] = [
   {
     field: 'createTime',
     label: '创建时间',
+    render(value) {
+      return formatDateTime(value);
+    },
   },
   {
     field: 'loginIp',
@@ -111,7 +116,7 @@ export const descSchema: DescItem[] = [
       const diffText = dayjs.duration(diffSeconds, 'seconds').humanize();
       return (
         <div class="flex gap-2">
-          {value}
+          {formatDateTime(value)}
           <Tag bordered={false} color="cyan">
             {diffText}前
           </Tag>

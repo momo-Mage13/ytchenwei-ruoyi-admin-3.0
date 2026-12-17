@@ -4,8 +4,6 @@ import type { VbenFormProps } from '@vben/common-ui';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 import type { CourseForm } from '#/api/teaching';
 
-import { ref, onMounted } from 'vue';
-
 import { Page, useVbenModal } from '@vben/common-ui';
 import { getVxePopupContainer } from '@vben/utils';
 
@@ -16,25 +14,20 @@ import { TeachingAPI } from '#/api/teaching';
 import { commonDownloadExcel } from '#/utils/file/download';
 
 import { columns, querySchema } from './data';
+import ContentDrawer from './content-drawer.vue';
 import courseModal from './course-modal.vue';
 import CourseDetailDrawer from './detail-drawer.vue';
 
-const formOptions = ref<VbenFormProps>({
+const formOptions: VbenFormProps = {
   commonConfig: {
     labelWidth: 80,
     componentProps: {
       allowClear: true,
     },
   },
-  schema: [],
+  schema: querySchema(),
   wrapperClass: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4',
-});
-
-// 初始化表单配置
-onMounted(async () => {
-  const schema = await querySchema();
-  formOptions.value.schema = schema;
-});
+};
 
 const gridOptions: VxeGridProps = {
   checkboxConfig: {
@@ -73,6 +66,10 @@ const [CourseModal, modalApi] = useVbenModal({
 
 const [CourseDetailModal, detailDrawerApi] = useVbenModal({
   connectedComponent: CourseDetailDrawer,
+});
+
+const [CourseContentModal, contentDrawerApi] = useVbenModal({
+  connectedComponent: ContentDrawer,
 });
 
 function handleAdd() {
@@ -162,6 +159,12 @@ function handleViewDetail(row: Required<CourseForm>) {
   detailDrawerApi.open();
 }
 
+// 课程内容管理（资料/知识库/图谱/学生名单）
+function handleContent(row: Required<CourseForm>) {
+  contentDrawerApi.setData({ id: row.id, courseName: row.title });
+  contentDrawerApi.open();
+}
+
 function handleExport() {
   commonDownloadExcel(
     TeachingAPI.courseExport,
@@ -190,7 +193,7 @@ function getStatusColor(status: string) {
           <a-button
             :disabled="!vxeCheckboxChecked(tableApi)"
             type="primary"
-            v-access:code="['teaching:course:edit']"
+            v-access:code="['edu:course:edit']"
             @click="handleBatchPublish"
           >
             批量发布
@@ -198,13 +201,13 @@ function getStatusColor(status: string) {
           <a-button
             :disabled="!vxeCheckboxChecked(tableApi)"
             type="default"
-            v-access:code="['teaching:course:edit']"
+            v-access:code="['edu:course:edit']"
             @click="handleBatchUnpublish"
           >
             批量下架
           </a-button>
           <a-button
-            v-access:code="['teaching:course:export']"
+            v-access:code="['edu:course:export']"
             @click="handleExport"
           >
             {{ $t('pages.common.export') }}
@@ -213,14 +216,14 @@ function getStatusColor(status: string) {
             :disabled="!vxeCheckboxChecked(tableApi)"
             danger
             type="primary"
-            v-access:code="['teaching:course:remove']"
+            v-access:code="['edu:course:remove']"
             @click="handleMultiDelete"
           >
             {{ $t('pages.common.delete') }}
           </a-button>
           <a-button
             type="primary"
-            v-access:code="['teaching:course:add']"
+            v-access:code="['edu:course:add']"
             @click="handleAdd"
           >
             {{ $t('pages.common.add') }}
@@ -234,6 +237,12 @@ function getStatusColor(status: string) {
       </template>
       <template #action="{ row }">
         <Space>
+          <ghost-button
+            v-access:code="['education:courseMaterial:list']"
+            @click.stop="handleContent(row)"
+          >
+            课程内容
+          </ghost-button>
           <ghost-button @click.stop="handleViewDetail(row)">
             详情
           </ghost-button>
@@ -249,7 +258,7 @@ function getStatusColor(status: string) {
             <ghost-button
               danger
               @click.stop=""
-              v-access:code="['teaching:course:remove']"
+              v-access:code="['edu:course:remove']"
             >
               {{ $t('pages.common.delete') }}
             </ghost-button>
@@ -259,5 +268,6 @@ function getStatusColor(status: string) {
     </BasicTable>
     <CourseModal @reload="tableApi.query()" />
     <CourseDetailModal />
+    <CourseContentModal @reload="tableApi.query()" />
   </Page>
 </template>

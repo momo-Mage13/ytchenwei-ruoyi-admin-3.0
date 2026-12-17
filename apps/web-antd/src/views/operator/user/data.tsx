@@ -7,6 +7,8 @@ import { getPopupContainer } from '@vben/utils';
 import { z } from '#/adapter/form';
 import { getDictOptions } from '#/utils/dict';
 
+import { formatDateTime } from '../../edu/components/format';
+
 export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Input',
@@ -53,10 +55,12 @@ export const columns: VxeGridProps['columns'] = [
   {
     field: 'createTime',
     title: '创建时间',
+    formatter: ({ cellValue }) => formatDateTime(cellValue),
   },
   {
     field: 'loginDate',
     title: '最后登录时间',
+    formatter: ({ cellValue }) => formatDateTime(cellValue),
   },
   {
     field: 'status',

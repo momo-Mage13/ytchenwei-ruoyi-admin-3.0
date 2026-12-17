@@ -1,0 +1,34 @@
+import { requestClient } from '#/api/request';
+
+/** 学情分析（教师班级视图 + 学生成长档案） */
+export namespace AnalyticsAPI {
+  export function classOverview(courseId: string) {
+    return requestClient.get<any>('/education/analytics/classOverview', { params: { courseId } });
+  }
+
+  export function knowledgeMastery(courseId: string) {
+    return requestClient.get<any[]>('/education/analytics/knowledgeMastery', { params: { courseId } });
+  }
+
+  export function activityProgress(courseId: string) {
+    return requestClient.get<any>('/education/analytics/activityProgress', { params: { courseId } });
+  }
+
+  export function trend(courseId: string, days?: number) {
+    return requestClient.get<any[]>('/education/analytics/trend', { params: { courseId, days } });
+  }
+
+  export function studentDetail(courseId: string, userId: string) {
+    return requestClient.get<any>(`/education/analytics/student/${userId}`, { params: { courseId } });
+  }
+
+  /** 学生成长档案（本人） */
+  export function myProfile() {
+    return requestClient.get<any>('/education/analytics/my');
+  }
+
+  /** 本人知识点掌握度 */
+  export function myKnowledgeMastery(courseId: string) {
+    return requestClient.get<any[]>('/education/analytics/myKnowledgeMastery', { params: { courseId } });
+  }
+}

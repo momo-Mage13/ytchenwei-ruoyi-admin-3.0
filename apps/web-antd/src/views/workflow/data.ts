@@ -5,6 +5,8 @@ import { h } from 'vue';
 import { Tag } from 'ant-design-vue';
 // import { getPopupContainer } from '@vben/utils';
 
+import { formatDateTime } from '../edu/components/format';
+
 export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Input',
@@ -66,11 +68,13 @@ export const columns: VxeGridProps['columns'] = [
     title: '创建时间',
     field: 'createTime',
     width: 180,
+    formatter: ({ cellValue }) => formatDateTime(cellValue),
   },
   {
     title: '更新时间',
     field: 'updateTime',
     width: 180,
+    formatter: ({ cellValue }) => formatDateTime(cellValue),
   },
   {
     field: 'action',

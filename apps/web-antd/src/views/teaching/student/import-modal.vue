@@ -21,25 +21,14 @@ const [Modal, modalApi] = useVbenModal({
   },
 });
 
-// 下载导入模板
-function handleDownloadTemplate() {
-  // 这里应该调用后端提供的模板下载接口
-  // 暂时使用模拟方式
-  const templateData = [
-    ['学号', '姓名', '性别(1男/0女)', '年龄', '联系电话', '邮箱', '状态(1在读/0休学/2毕业)'],
-    ['2024001', '张三', '1', '20', '13800138000', 'zhangsan@example.com', '1'],
-    ['2024002', '李四', '0', '21', '13800138001', 'lisi@example.com', '1'],
-  ];
-  
-  // 创建CSV内容
-  const csvContent = templateData.map(row => row.join(',')).join('\n');
-  const blob = new Blob(['\ufeff' + csvContent], { type: 'text/csv;charset=utf-8;' });
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(blob);
-  link.download = '学生导入模板.csv';
-  link.click();
-  
-  message.success('模板下载成功');
+// 下载导入模板（后端Excel模板）
+async function handleDownloadTemplate() {
+  try {
+    await TeachingAPI.importTemplate();
+    message.success('模板下载成功');
+  } catch (error: any) {
+    message.error(error?.message || '模板下载失败');
+  }
 }
 
 // 文件上传前的校验
@@ -64,26 +53,17 @@ function beforeUpload(file: File) {
 // 自定义上传
 async function handleCustomRequest(options: any) {
   const { file, onSuccess, onError } = options;
-  
+
   uploading.value = true;
-  
+
   try {
-    const formData = new FormData();
-    formData.append('file', file);
-    
-    // 调用后端导入接口
-    // await TeachingAPI.importStudents(formData);
-    
-    // 模拟上传成功
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    message.success(`成功导入学生数据`);
+    const result = await TeachingAPI.importStudents(file);
+    message.success(result || '导入成功');
     onSuccess?.(null);
     modalApi.close();
     emit('reload');
   } catch (error: any) {
-    console.error('导入失败：', error);
-    const errorMsg = error?.response?.data?.msg || '导入失败，请检查文件格式';
+    const errorMsg = error?.response?.data?.msg || error?.message || '导入失败，请检查文件格式';
     message.error(errorMsg);
     onError?.(error);
   } finally {
@@ -104,7 +84,7 @@ function handleChange(info: any) {
 </script>
 
 <template>
-  <Modal title="批量导入学生" class="w-[600px]" :confirm-loading="uploading" :footer="null">
+  <Modal title="批量导入学生" class="w-[600px]" :confirm-loading="uploading" :footer="false">
     <div class="space-y-6">
       <!-- 下载模板 -->
       <a-alert

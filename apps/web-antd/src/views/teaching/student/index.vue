@@ -16,8 +16,7 @@ import { commonDownloadExcel } from '#/utils/file/download';
 import { columns, querySchema } from './data';
 import studentModal from './student-modal.vue';
 import StudentDetailDrawer from './detail-drawer.vue';
-import StudentCoursesDrawer from './courses-drawer.vue';
-import StudentImportModal from './import-modal.vue';
+import StudentImportModalComponent from './import-modal.vue';
 
 const formOptions: VbenFormProps = {
   commonConfig: {
@@ -69,12 +68,8 @@ const [StudentDetailModal, detailDrawerApi] = useVbenModal({
   connectedComponent: StudentDetailDrawer,
 });
 
-const [StudentCoursesModal, coursesDrawerApi] = useVbenModal({
-  connectedComponent: StudentCoursesDrawer,
-});
-
 const [StudentImportModal, importModalApi] = useVbenModal({
-  connectedComponent: StudentImportModal,
+  connectedComponent: StudentImportModalComponent,
 });
 
 function handleAdd() {
@@ -115,12 +110,6 @@ function handleBatchImport() {
 function handleViewDetail(row: Required<StudentForm>) {
   detailDrawerApi.setData({ id: row.id });
   detailDrawerApi.open();
-}
-
-// 查看选课
-function handleViewCourses(row: Required<StudentForm>) {
-  coursesDrawerApi.setData({ id: row.id, name: row.name });
-  coursesDrawerApi.open();
 }
 
 function handleExport() {
@@ -167,13 +156,13 @@ function getStatusColor(status: string) {
       <template #toolbar-tools>
         <Space>
           <a-button
-            v-access:code="['teaching:student:import']"
+            v-access:code="['edu:student:import']"
             @click="handleBatchImport"
           >
             📥 批量导入
           </a-button>
           <a-button
-            v-access:code="['teaching:student:export']"
+            v-access:code="['edu:student:export']"
             @click="handleExport"
           >
             {{ $t('pages.common.export') }}
@@ -182,14 +171,14 @@ function getStatusColor(status: string) {
             :disabled="!vxeCheckboxChecked(tableApi)"
             danger
             type="primary"
-            v-access:code="['teaching:student:remove']"
+            v-access:code="['edu:student:remove']"
             @click="handleMultiDelete"
           >
             {{ $t('pages.common.delete') }}
           </a-button>
           <a-button
             type="primary"
-            v-access:code="['teaching:student:add']"
+            v-access:code="['edu:student:add']"
             @click="handleAdd"
           >
             {{ $t('pages.common.add') }}
@@ -211,9 +200,6 @@ function getStatusColor(status: string) {
           <ghost-button @click.stop="handleViewDetail(row)">
             详情
           </ghost-button>
-          <ghost-button @click.stop="handleViewCourses(row)">
-            选课
-          </ghost-button>
           <ghost-button @click.stop="handleEdit(row)">
             {{ $t('pages.common.edit') }}
           </ghost-button>
@@ -226,7 +212,7 @@ function getStatusColor(status: string) {
             <ghost-button
               danger
               @click.stop=""
-              v-access:code="['teaching:student:remove']"
+              v-access:code="['edu:student:remove']"
             >
               {{ $t('pages.common.delete') }}
             </ghost-button>
@@ -236,7 +222,6 @@ function getStatusColor(status: string) {
     </BasicTable>
     <StudentModal @reload="tableApi.query()" />
     <StudentDetailModal />
-    <StudentCoursesModal />
     <StudentImportModal @reload="tableApi.query()" />
   </Page>
 </template>
