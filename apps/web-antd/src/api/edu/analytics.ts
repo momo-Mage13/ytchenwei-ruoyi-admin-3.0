@@ -41,4 +41,9 @@ export namespace AnalyticsAPI {
   export function studentArchive(userId: string) {
     return requestClient.get<any>(`/education/analytics/archive/${userId}`);
   }
+
+  /** 我的课程掌握度与能力档案（学生端） */
+  export function masteryProfile() {
+    return requestClient.get<any>('/education/analytics/masteryProfile');
+  }
 }
