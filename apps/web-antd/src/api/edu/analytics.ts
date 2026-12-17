@@ -36,4 +36,9 @@ export namespace AnalyticsAPI {
   export function courseQuality(courseId: string) {
     return requestClient.get<any>('/education/analytics/courseQuality', { params: { courseId } });
   }
+
+  /** 学生学业档案（教师端，跨课程聚合） */
+  export function studentArchive(userId: string) {
+    return requestClient.get<any>(`/education/analytics/archive/${userId}`);
+  }
 }
