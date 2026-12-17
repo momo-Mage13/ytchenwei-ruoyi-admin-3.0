@@ -65,7 +65,7 @@ const weakPoints = computed(() => (stats.value?.weakPoints || []).filter((i) => 
 
 // ===== 解析抽屉 =====
 const drawerOpen = ref(false);
-const current = ref<ReviewItemAPI.ReviewItem>({});
+const current = ref<Partial<ReviewItemAPI.ReviewItem>>({});
 
 function openDetail(row: ReviewItemAPI.ReviewItem) {
   current.value = row;
@@ -190,7 +190,7 @@ function fmtTime(value?: string) {
     <a-drawer v-model:open="drawerOpen" title="复盘详情" width="520">
       <a-descriptions :column="1" size="small" bordered>
         <a-descriptions-item label="来源">
-          {{ SOURCE_TEXT[current.sourceType] || current.sourceType }}
+          {{ SOURCE_TEXT[current.sourceType || ''] || current.sourceType }}
         </a-descriptions-item>
         <a-descriptions-item label="知识点">
           {{ current.knowledgePointId ? `#${current.knowledgePointId}` : '未关联' }}

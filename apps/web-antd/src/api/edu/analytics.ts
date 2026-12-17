@@ -31,4 +31,9 @@ export namespace AnalyticsAPI {
   export function myKnowledgeMastery(courseId: string) {
     return requestClient.get<any[]>('/education/analytics/myKnowledgeMastery', { params: { courseId } });
   }
+
+  /** 教学质量看板（教师端，单课程） */
+  export function courseQuality(courseId: string) {
+    return requestClient.get<any>('/education/analytics/courseQuality', { params: { courseId } });
+  }
 }
