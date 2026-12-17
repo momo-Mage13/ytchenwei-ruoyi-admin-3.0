@@ -79,7 +79,7 @@ const STATUS_COLOR = { 0: 'default', 1: 'success', 2: 'warning' } as Record<numb
 
 <template>
   <Page :auto-content-height="true">
-    <div class="mb-3 flex items-center gap-3">
+    <div class="mb-3 flex flex-wrap items-center gap-3">
       <span class="font-medium">课程：</span>
       <Select
         v-model:value="courseId"
@@ -142,7 +142,7 @@ const STATUS_COLOR = { 0: 'default', 1: 'success', 2: 'warning' } as Record<numb
       </div>
     </a-modal>
 
-    <a-drawer v-model:open="statsOpen" title="测验统计" width="480">
+    <a-drawer v-model:open="statsOpen" title="测验统计" width="min(480px, 92vw)">
       <a-descriptions :column="2" size="small" bordered>
         <a-descriptions-item label="题目数">{{ stats.questionCount }}</a-descriptions-item>
         <a-descriptions-item label="参与人数">{{ stats.studentCount }}</a-descriptions-item>

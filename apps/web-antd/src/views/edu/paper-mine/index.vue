@@ -93,7 +93,7 @@ async function view(row: PaperAPI.Paper) {
       </template>
     </a-table>
 
-    <a-drawer v-model:open="open" :title="detail.title" width="560">
+    <a-drawer v-model:open="open" :title="detail.title" width="min(560px, 92vw)">
       <a-descriptions :column="2" size="small" class="mb-3">
         <a-descriptions-item label="题量">{{ detail.questionCount }}</a-descriptions-item>
         <a-descriptions-item label="总分">{{ detail.totalScore }}</a-descriptions-item>

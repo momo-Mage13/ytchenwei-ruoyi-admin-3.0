@@ -51,7 +51,7 @@ async function run() {
 
 <template>
   <Page :auto-content-height="true">
-    <div class="grid grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
       <div>
         <a-card title="输入问题" size="small">
           <div class="flex flex-col gap-3">

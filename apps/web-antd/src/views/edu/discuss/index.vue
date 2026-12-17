@@ -115,7 +115,7 @@ const canModerate = computed(() => isTeacher.value);
 
 <template>
   <Page :auto-content-height="true">
-    <div class="mb-3 flex items-center gap-3">
+    <div class="mb-3 flex flex-wrap items-center gap-3">
       <span class="font-medium">课程：</span>
       <a-select
         v-model:value="courseId"
@@ -170,7 +170,7 @@ const canModerate = computed(() => isTeacher.value);
       </div>
     </a-modal>
 
-    <a-drawer v-model:open="replyOpen" :title="current.title" width="560">
+    <a-drawer v-model:open="replyOpen" :title="current.title" width="min(560px, 92vw)">
       <div class="mb-2 whitespace-pre-wrap text-gray-600">{{ current.content }}</div>
       <a-divider orientation="left" plain>{{ replies.length }} 条回复</a-divider>
       <div class="flex flex-col gap-3">

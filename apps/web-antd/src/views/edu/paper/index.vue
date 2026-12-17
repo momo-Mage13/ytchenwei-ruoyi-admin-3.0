@@ -78,7 +78,7 @@ const STATUS_COLOR = { 0: 'default', 1: 'processing', 2: 'success' } as Record<n
 
 <template>
   <Page :auto-content-height="true">
-    <div class="mb-3 flex items-center gap-3">
+    <div class="mb-3 flex flex-wrap items-center gap-3">
       <span class="font-medium">课程：</span>
       <a-select
         v-model:value="courseId"

@@ -72,8 +72,8 @@ async function run() {
       "
     />
 
-    <div class="grid grid-cols-3 gap-4">
-      <a-card :title="isTeacher ? '教学建议' : '学习建议'" size="small" class="col-span-2">
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <a-card :title="isTeacher ? '教学建议' : '学习建议'" size="small" class="lg:col-span-2">
         <div v-if="result" class="flex flex-col gap-3">
           <div class="rounded bg-blue-50 p-3 text-sm">{{ result.summary }}</div>
           <div class="text-sm">
